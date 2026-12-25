@@ -902,3 +902,11 @@ a.hub:hover { transform: translateY(-2px); box-shadow: var(--sw-shadow-md); bord
 .sw-suite-go{margin-top:2px;font-size:.9rem;font-weight:600;text-decoration:none}
 .sw-suite-go.is-muted{opacity:.55;font-weight:400}
 .sw-suite-foot{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(0,0,0,.1)}
+
+/* Events page (page-events.js). The phone rules stop the shell grid from widening past the screen. */
+.ev-name { margin: 0; font-size: 16.5px; color: var(--sw-navy); }
+@media (max-width: 900px) { .sw-shell { grid-template-columns: minmax(0, 1fr); } .sw-side, .sw-main { min-width: 0; max-width: 100vw; } }
+/* Phones: the top bar keeps the brand, Sign In and the menu; "Start a Service Request" stays in the menu. Without this the bar is 404 px wide at 390. */
+@media (max-width: 560px) { .sw-top .sw-cta { display: none; } }
+/* Phones: event cards at reading size (MSP, rule 45). */
+@media (max-width: 600px) { #evList .ev-name { font-size: 22px; } #evList .dir-card, #evList .dir-card * { font-size: 18px; } #evList .dir-card .ev-name { font-size: 22px; } #evList .dir-link { display: inline-block; min-height: 48px; line-height: 48px; } }

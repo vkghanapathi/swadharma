@@ -61,6 +61,7 @@ FOOTER_LINKS = [
     ("Services", "/services"),
     ("The Suite", "/suite"),
     ("Calendar", "/calendar"),
+    ("Events", "/events"),
     ("Network", "/network"),
     ("Territories", "/territories"),
     ("Organisations", "/organisations"),
@@ -89,6 +90,7 @@ SIDE_NAV = {
             ("Professionals", "/network/professionals"),
             ("Temples & Organisations", "/network/temples"),
             ("Jaya Durgā Tīrtham", "/jaya-durga-teertham"),
+            ("Events", "/events"),
             ("Browse by territory", "/territories"),
         ],
         "Territory stays selected while you move between these pages.",
@@ -171,7 +173,13 @@ def build_top_links() -> str:
 
 
 def build_drawer_links() -> str:
-    out = [f'        <a href="{href}">{label}</a>' for label, href in TOP_NAV]
+    # Events is in the phone menu but not the top bar, which is full at 1280 px.
+    items = []
+    for label, href in TOP_NAV:
+        items.append((label, href))
+        if href == "/calendar":
+            items.append(("Events", "/events"))
+    out = [f'        <a href="{href}">{label}</a>' for label, href in items]
     out.append('        <div class="sw-drawer-sep">Your account</div>')
     out.append('        <a href="/signin">Sign in</a>')
     out.append('        <a href="/enrol">Enrol as a professional</a>')
