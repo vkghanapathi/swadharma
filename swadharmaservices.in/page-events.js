@@ -23,6 +23,10 @@
         url: "https://swadharmaservices.in/events/chandihoma"
     }].filter(function (e) { return e.ends_on >= today; });
 
+    /* A network event that also has a covering page here: its card leads there. */
+    var COVER = { "atyagnishtoma-soma-yaga-2027": "https://swadharmaservices.in/events/atyagnishtoma" };
+    function covered(e) { return COVER[e.slug] ? Object.assign({}, e, { url: COVER[e.slug] }) : e; }
+
     function grid(events) {
         events = events.slice().sort(function (a, b) { return a.starts_on < b.starts_on ? -1 : a.starts_on > b.starts_on ? 1 : 0; });
         return '<div class="dir-grid">' + events.map(card).join("") + "</div>";
@@ -53,7 +57,7 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
     }).then(function (body) {
-        var events = OWN.concat(body.data.events);
+        var events = OWN.concat(body.data.events.map(covered));
         node.innerHTML = events.length
             ? grid(events)
             : '<div class="dir-state"><b>No events announced yet</b>Events appear here when a temple or trust announces them.</div>';
