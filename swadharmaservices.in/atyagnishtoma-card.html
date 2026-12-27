@@ -143,7 +143,8 @@ footer{padding:14px 18px 28px;font-size:18px;color:#3D5247;border-top:1px solid 
 <script>
 (function(){
 var q=new URLSearchParams(location.search).get('lang');
-var l=q==='te'||q==='en'?q:(localStorage.getItem('swadharma.lang')||'en');
+var s=null;try{s=localStorage.getItem('swadharma.lang')}catch(e){}
+var l=q==='te'||q==='en'?q:(s||'en');
 function set(x){document.documentElement.lang=x;try{localStorage.setItem('swadharma.lang',x)}catch(e){}
 document.querySelectorAll('.lang').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===x?'true':'false')})}
 document.querySelectorAll('.lang').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
