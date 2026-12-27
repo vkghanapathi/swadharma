@@ -27,6 +27,7 @@ EXACT = {
     "/network/temples": "/network-temples.html",
     "/events/chandihoma": "/chandihoma.html",
     "/events/atyagnishtoma": "/atyagnishtoma.html",
+    "/events/atyagnishtoma/card": "/atyagnishtoma-card.html",
 }
 PREFIX = {
     "/services/": "/service.html",
