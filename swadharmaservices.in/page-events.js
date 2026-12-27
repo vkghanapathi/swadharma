@@ -10,6 +10,24 @@
     var node = SW.el("evList");
     if (!node) return;
 
+    /* Events whose page is on this site, not on a trust's. Each leaves the
+       list by itself once its last day has passed in India. */
+    var today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    var OWN = [{
+        name: "Chandi Homa",
+        tagline: "Year-end homa for the benefit of all devotees. 7:00 AM India time.",
+        starts_on: "2026-12-29",
+        ends_on: "2026-12-29",
+        organisation: "Facilitated by Dharma Poshanam",
+        venue: "Sree Datta Anjaneya Kshetram, Aluva, Kerala",
+        url: "https://swadharmaservices.in/events/chandihoma"
+    }].filter(function (e) { return e.ends_on >= today; });
+
+    function grid(events) {
+        events = events.slice().sort(function (a, b) { return a.starts_on < b.starts_on ? -1 : a.starts_on > b.starts_on ? 1 : 0; });
+        return '<div class="dir-grid">' + events.map(card).join("") + "</div>";
+    }
+
     /* A date is a calendar day: written in UTC so that no time zone moves it. */
     function day(ymd) {
         return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
@@ -35,11 +53,12 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
     }).then(function (body) {
-        var events = body.data.events;
+        var events = OWN.concat(body.data.events);
         node.innerHTML = events.length
-            ? '<div class="dir-grid">' + events.map(card).join("") + "</div>"
+            ? grid(events)
             : '<div class="dir-state"><b>No events announced yet</b>Events appear here when a temple or trust announces them.</div>';
     }).catch(function () {
-        node.innerHTML = '<div class="dir-state">Events are unavailable just now. Please try again later.</div>';
+        node.innerHTML = (OWN.length ? grid(OWN) : "") +
+            '<div class="dir-state">' + (OWN.length ? "Other events" : "Events") + " are unavailable just now. Please try again later.</div>";
     });
 })();
