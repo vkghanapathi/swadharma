@@ -37,6 +37,8 @@ COPY *.css /usr/share/nginx/html/
 # panel — lives in these, so a build that skipped them would serve pages that
 # render but do not work.
 COPY *.js /usr/share/nginx/html/
+# Fonts of the Chandi Homa page. Self-hosted: the CSP allows only this origin.
+COPY *.woff2 /usr/share/nginx/html/
 
 # Deity images for the Seva Karta wall. These stand in where a donor has not
 # opted to show a photograph, which on a real wall is most cards. They are the
