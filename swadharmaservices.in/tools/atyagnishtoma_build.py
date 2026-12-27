@@ -11,10 +11,12 @@ Text comes from VKG's pamphlet v6 (Telugu) and the v5 addendum A.1-A.10 (English
 Seva and Dakshina ids are live Swadharma booking services (seed-yaga-sevas.ts).
 Usage: python hub_build.py <swadharmaservices.in folder>
 """
-import sys, html, os
+import sys, html, os, re
 from urllib.parse import quote
 
 ROOT = sys.argv[1]
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from atyagnishtoma_procedure import PROC_DAYS, RTVIK_TABLE, STOTRA_TABLE  # noqa: E402
 SITE = "https://swadharmaservices.in"
 HUB = f"{SITE}/events/atyagnishtoma"
 PORTAL = "https://swadharma.dharmaposhanam.in"
@@ -121,11 +123,22 @@ ul.contacts li span{min-width:150px} ul.contacts a{display:inline-flex;align-ite
 .share h3{margin-top:0}
 .share p a{overflow-wrap:anywhere;word-break:break-word}
 .flyers{display:grid;grid-template-columns:1fr 1fr;gap:14px} .flyers img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+details.day{border:2px solid var(--line);border-radius:14px;margin:12px 0;background:#fff}
+details.day>summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:56px}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary b{display:block;color:var(--fl);font-size:21px}
+details.day>summary::after{content:"＋";float:right;font-weight:700;color:var(--g)}
+details.day[open]>summary::after{content:"－"}
+details.day .body{padding:0 16px 12px}
+details.day h4{font-size:20px;color:var(--g);margin:14px 0 4px}
+ol.proc{padding-left:24px;margin:6px 0} ol.proc li{margin:8px 0}
+details.sub{margin:10px 0;border-top:1px dashed var(--line)} details.sub>summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;color:var(--link)}
+.tw{overflow-x:auto;margin:10px 0} table.t{border-collapse:collapse;font-size:18px;min-width:100%} table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top} table.t th{background:var(--hi)}
 footer{padding:18px 20px 28px;border-top:1px solid var(--line)}
 footer .org{color:var(--g);font-size:24px;margin:0}
 footer hr{border:0;border-top:2px solid var(--line);margin:14px 0}
 footer .credit{font-size:18px;color:var(--mut);margin:0}
-@media (max-width:640px){h1{font-size:36px} .amt,.flyers{grid-template-columns:1fr} nav.tabs a{font-size:18px}}
+@media (max-width:640px){table.t,table.t tbody,table.t tr,table.t td{display:block} table.t thead{display:none} table.t tr{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:6px 8px} table.t td{border:0;padding:3px 0} table.t td::before{content:attr(data-label);display:block;font-size:18px;font-weight:700;color:var(--mut)} h1{font-size:36px} .amt,.flyers{grid-template-columns:1fr} nav.tabs a{font-size:18px}}
 """
 
 LANG_JS = """
@@ -298,8 +311,8 @@ INV_EN = f"""
 <p>Soma sacrifices are seldom performed today. Witnessing the full rite (dīkṣā, Soma-kraya, Pravargya, the three pressings and the Avabhṛtha) is a rare opportunity.</p>
 <h3>Benefits, as the texts state them</h3>
 <ol class="num">
-<li>Svarga and the fulfilment of desires for the yajamāna (ĀpŚS 10.2.1).</li>
-<li>Vīrya, strength and valour, through the Ṣoḍaśin (ĀpŚS 14.1.2).</li>
+<li>Svarga and the fulfilment of desires for the yajamāna (ĀpŚS 10.2.1) and donors and participants (चत्वारस्समभागिनः).</li>
+<li>Vīrya, strength and valour, through the Ṣoḍaśin (ĀpŚS 14.1.2). The Ṣoḍaśin is a stotra and a śastra (types of hymns uttered by the Pundits), followed by the graha-pracāra by the Adhvaryu (the offering of Soma rasa), after the twelve stotras (Sāmaveda) and śastras (Ṛgveda).</li>
 <li>Rain and food for the land (BhG 3.14).</li>
 <li>For all who attend: the Avabhṛtha bath, held to bring great merit and remove disease, with the yajamāna sprinkling the heads of all who come (YTP).</li>
 </ol>
@@ -344,8 +357,8 @@ INV_TE = f"""
 </ol>
 <h3>ఫలం - ప్రయోజనాలు</h3>
 <ol class="num">
-<li>యజమానికి స్వర్గప్రాప్తి, కోరిన కోరికలు నెరవేరడం (ఆపస్తంబ శ్రౌతసూత్రం 10.2.1).</li>
-<li>షోడశి వల్ల వీర్యం - బలం, పరాక్రమం.</li>
+<li>యజమానికి స్వర్గప్రాప్తి, కోరిన కోరికలు నెరవేరడం (ఆపస్తంబ శ్రౌతసూత్రం 10.2.1); దాతలకు, పాల్గొనేవారికి కూడా (चत्वारस्समभागिनः).</li>
+<li>షోడశి వల్ల వీర్యం - బలం, పరాక్రమం. పన్నెండు స్తోత్రాలు (సామవేదం), శస్త్రాలు (ఋగ్వేదం) తర్వాత పండితులు పఠించే స్తోత్రం, శస్త్రం (మంత్రాల రకాలు), వాటి తర్వాత అధ్వర్యువు చేసే గ్రహప్రచారం (సోమరస సమర్పణ) - ఇదే షోడశి.</li>
 <li>లోకానికి వర్షం, వర్షం వల్ల అన్నం.</li>
 <li>దర్శనానికి వచ్చిన అందరికీ - అవభృథ స్నానం ఎంతో పుణ్యప్రదమని, వ్యాధులను పోగొడుతుందని శిష్టులు చెబుతారు. అవభృథానికి వచ్చిన అందరి తలలపై యజమాని దోసిలితో నీళ్ళు చల్లుతారు (యజ్ఞతత్త్వప్రకాశం).</li>
 <li>సోమయాగాలు ఈ రోజుల్లో అరుదుగా జరుగుతున్నాయి. దీక్ష నుండి అవభృథం వరకు సంపూర్ణ యాగాన్ని దర్శించడం అపూర్వ అవకాశం.</li>
@@ -360,6 +373,54 @@ INV_TE = f"""
 <h3>ఆహ్వానం</h3>
 <p><strong>భక్తులు, వేద విద్యార్థులు, ధర్మాభిమానులు అందరూ విచ్చేసి, ఈ అత్యగ్నిష్టోమ సోమయాగాన్ని దర్శించి, అవభృథ స్నానంలో పాల్గొని, శ్రీ దత్తాత్రేయుని అనుగ్రహానికి పాత్రులు కావాలని సాదర ఆహ్వానం.</strong></p>
 """
+
+DAY_HEAD = [("Day 1 · Saturday 6 February", "ఫిబ్రవరి 6, శనివారం"), ("Day 2 · Sunday 7 February", "ఫిబ్రవరి 7, ఆదివారం"),
+            ("Day 3 · Monday 8 February", "ఫిబ్రవరి 8, సోమవారం"), ("Day 4 · Tuesday 9 February", "ఫిబ్రవరి 9, మంగళవారం"),
+            ("Day 5 · Wednesday 10 February · Sutya day", "ఫిబ్రవరి 10, బుధవారం - సుత్యా దినం"), ("Day 6 · Thursday 11 February", "ఫిబ్రవరి 11, గురువారం")]
+# The pamphlet's own Telugu (section 5, యాగక్రమం, and 4.2), grouped by day.
+DAY_TE = [
+    ["దీక్ష - దీక్షణీయేష్టి, యజమాని, పత్ని దీక్ష స్వీకరించడం, పయోవ్రతం."],
+    ["ప్రాయణీయేష్టి, సోమక్రయం, సోమరాజుకు ఆతిథ్యేష్టి.", "ప్రవర్గ్యం, ఉపసత్తులు - మూడు రోజులు, ఉదయం, సాయంత్రం."],
+    ["ప్రవర్గ్యం, ఉపసత్తులు - ఉదయం, సాయంత్రం; మహావేది నిర్మాణం."],
+    ["ప్రవర్గ్యం, ఉపసత్తులు - ఉదయం, సాయంత్రం.", "ఉత్తరవేదికి అగ్నిప్రణయనం, అగ్నీషోమీయం, వసతీవరీ జలగ్రహణం."],
+    ["సుత్యా దినం - ప్రాతఃసవనం, మాధ్యందినసవనం (దక్షిణాదానం), తృతీయసవనం; సూర్యాస్తమయ వేళ షోడశి.", "సుత్యా దినాన సూర్యుడు సగం అస్తమించే వేళ బంగారంతో షోడశి స్తోత్రం ప్రారంభమవుతుంది."],
+    ["అవభృథ స్నానం, ఉదయనీయేష్టి, ఉదవసానీయేష్టి."],
+]
+
+
+def table(rows):
+    head = "".join(f"<th>{html.escape(c)}</th>" for c in rows[0])
+    body = "".join("<tr>" + "".join(f'<td data-label="{html.escape(h)}">{html.escape(c)}</td>' for h, c in zip(rows[0], r)) + "</tr>" for r in rows[1:])
+    return f'<div class="tw"><table class="t"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def proc_en(i):
+    out = []
+    for s in PROC_DAYS[i]["sections"]:
+        if s["h"]:
+            out.append(f"<h4>{html.escape(s['h'])}</h4>")
+        out.append('<ol class="proc">' + "".join(f"<li>{html.escape(p['t'])}" + "".join(q(html.escape(a), html.escape(b)) for a, b in p["q"]) + "</li>" for p in s["p"]) + "</ol>")
+    if i == 0:
+        out.append("<h4>The sixteen ṛtviks, in four gaṇas</h4>" + table(RTVIK_TABLE))
+    if i == 4:
+        out.append("<h4>The twelve stotras and śastras (the Ṣoḍaśin makes the thirteenth)</h4>" + table(STOTRA_TABLE))
+    return "".join(out)
+
+
+def procedure():
+    days = []
+    for i, ((hen, hte), (a, b, c, d)) in enumerate(zip(DAY_HEAD, DAYS)):
+        te_lines = "".join(f"<li>{x}</li>" for x in DAY_TE[i])
+        days.append(f"""<details class="day"><summary><b>{two(hen, hte)}</b>{two(c, d)}</summary><div class="body">
+<div class="en">{proc_en(i)}</div>
+<div class="te"><ol class="proc">{te_lines}</ol><details class="sub"><summary>విధానం వివరంగా (ఇంగ్లీష్‌లో)</summary>{proc_en(i)}</details></div>
+</div></details>""")
+    return f"""<section id="procedure">
+<h3>{two("Day by day, with the procedure", "రోజువారీ కార్యక్రమం, యాగ విధానం")}</h3>
+<p>{two("Tap a day to see the rites in their order.", "ఆ రోజు జరిగే విధులను క్రమంగా చూడడానికి రోజుపై నొక్కండి.")}</p>
+{"".join(days)}
+</section>"""
+
 
 SIGNUP_EN = f"{PORTAL}/events/{EVENT}/signup"
 SIGNUP_TE = f"{PORTAL}/te/events/{EVENT}/signup"
@@ -397,6 +458,7 @@ def hub():
 <h2>{two("Invitation", "ఆహ్వానం")}</h2>
 <section style="border:0;padding-top:0">{presence()}</section>
 <section><div class="en">{INV_EN}</div><div class="te">{INV_TE}</div></section>
+{procedure()}
 <div class="btns"><a class="btn b1" href="#attend" data-tab="attend">{two("Attend the Yaga", "యాగానికి హాజరవ్వండి")}</a><a class="btn b2" href="#support" data-tab="support">{two("Support the Yaga", "యాగానికి సహకరించండి")}</a></div>
 </div>
 
