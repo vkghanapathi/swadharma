@@ -48,6 +48,10 @@ COPY *.woff2 /usr/share/nginx/html/
 # each file against .gcloudignore.
 COPY images/*.jpg /usr/share/nginx/html/images/
 
+# Printable A4 flyers of events (PDF), offered for download on the event cards.
+# A glob for one folder only, so nothing else in the tree is published as PDF.
+COPY flyers/*.pdf /usr/share/nginx/html/flyers/
+
 # The compiled pañcāṅga behind /calendar and the wizard's Chandramāna date step
 # rides along in that *.js glob, as panchanga.data.js. It is data, not code, but
 # it is emitted as JavaScript on purpose: Firebase Hosting fronts this domain
