@@ -78,11 +78,22 @@ ul.contacts li span{min-width:150px} ul.contacts a{display:inline-flex;align-ite
 .share h3{margin-top:0}
 .share p a{overflow-wrap:anywhere;word-break:break-word}
 .flyers{display:grid;grid-template-columns:1fr 1fr;gap:14px} .flyers img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+details.day{border:2px solid var(--line);border-radius:14px;margin:12px 0;background:#fff}
+details.day>summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:56px}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary b{display:block;color:var(--fl);font-size:21px}
+details.day>summary::after{content:"＋";float:right;font-weight:700;color:var(--g)}
+details.day[open]>summary::after{content:"－"}
+details.day .body{padding:0 16px 12px}
+details.day h4{font-size:20px;color:var(--g);margin:14px 0 4px}
+ol.proc{padding-left:24px;margin:6px 0} ol.proc li{margin:8px 0}
+details.sub{margin:10px 0;border-top:1px dashed var(--line)} details.sub>summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-weight:700;color:var(--link)}
+.tw{overflow-x:auto;margin:10px 0} table.t{border-collapse:collapse;font-size:18px;min-width:100%} table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top} table.t th{background:var(--hi)}
 footer{padding:18px 20px 28px;border-top:1px solid var(--line)}
 footer .org{color:var(--g);font-size:24px;margin:0}
 footer hr{border:0;border-top:2px solid var(--line);margin:14px 0}
 footer .credit{font-size:18px;color:var(--mut);margin:0}
-@media (max-width:640px){h1{font-size:36px} .amt,.flyers{grid-template-columns:1fr} nav.tabs a{font-size:18px}}
+@media (max-width:640px){table.t,table.t tbody,table.t tr,table.t td{display:block} table.t thead{display:none} table.t tr{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:6px 8px} table.t td{border:0;padding:3px 0} table.t td::before{content:attr(data-label);display:block;font-size:18px;font-weight:700;color:var(--mut)} h1{font-size:36px} .amt,.flyers{grid-template-columns:1fr} nav.tabs a{font-size:18px}}
 </style>
 </head>
 <body>
