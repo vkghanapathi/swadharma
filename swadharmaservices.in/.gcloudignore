@@ -25,6 +25,7 @@
 !*.html
 !*.css
 !*.js
+!*.woff2
 
 # Deity images for the Seva Karta wall. Re-including a file inside an excluded
 # directory needs the directory re-included FIRST — `!images/*.jpg` on its own

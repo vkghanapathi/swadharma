@@ -34,6 +34,7 @@ PREFIX_ROUTES = {
 EXACT_ROUTES = {
     "/network/professionals": "network-professionals.html",
     "/network/temples": "network-temples.html",
+    "/events/chandihoma": "chandihoma.html",
 }
 
 GENERATED = sorted(p.stem for p in (ROOT / "_layout" / "pages").glob("*.html"))
@@ -41,7 +42,7 @@ GENERATED = sorted(p.stem for p in (ROOT / "_layout" / "pages").glob("*.html"))
 # Hand-written pages that predate the rewire. They keep their own layout, but
 # their links must still resolve — that is exactly what broke when the old
 # index anchors (#services, #pricing, #how) became routes.
-LEGACY = ["manual", "enrol", "signup", "privacy", "classes", "policies", "credits", "edu", "demo"]
+LEGACY = ["manual", "enrol", "signup", "privacy", "classes", "policies", "credits", "edu", "demo", "chandihoma"]
 
 failures: list[str] = []
 notes: list[str] = []
