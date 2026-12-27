@@ -90,7 +90,7 @@ html[lang=te] h1{font-family:"Anek Telugu",serif;font-weight:700}
 .occ{margin:10px auto 0;font-size:18px;color:#E6EFE9;max-width:640px}
 nav.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:3px solid var(--g)}
 nav.tabs a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:4px 6px;text-align:center;font-weight:700;font-size:19px;color:var(--g);text-decoration:none;border-bottom:4px solid transparent}
-nav.tabs a[aria-selected=true]{background:var(--g);color:#fff;border-bottom-color:var(--gold)}
+nav.tabs a[aria-current=true]{background:var(--g);color:#fff;border-bottom-color:var(--gold)}
 main{padding:18px 20px 8px}
 .panel>h2:first-child{margin-top:6px}
 .js .panel{display:none} .js .panel.on{display:block}
@@ -144,8 +144,8 @@ TABS_JS = """
 var tabs=['invitation','attend','support','share'];document.documentElement.classList.add('js');
 function show(id,scroll){if(tabs.indexOf(id)<0)id='invitation';
 tabs.forEach(function(t){var p=document.getElementById(t);if(p)p.classList.toggle('on',t===id);
-var a=document.querySelector('nav.tabs a[href="#'+t+'"]');if(a)a.setAttribute('aria-selected',t===id?'true':'false')});
-if(scroll){var n=document.querySelector('nav.tabs');window.scrollTo({top:n.offsetTop,behavior:'instant'})}}
+var a=document.querySelector('nav.tabs a[href="#'+t+'"]');if(a){if(t===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}});
+if(scroll){var h=document.querySelector('header.hero');var top=h?h.offsetTop+h.offsetHeight:0;if(window.scrollY>top)window.scrollTo({top:top,behavior:'instant'})}}
 function fromHash(scroll){var h=location.hash.slice(1);var el=h?document.getElementById(h):null;
 var panel=el?(el.classList.contains('panel')?el:el.closest('.panel')):null;show(panel?panel.id:'invitation',false);
 if(el&&!el.classList.contains('panel'))el.scrollIntoView();else if(scroll&&panel)show(panel.id,true)}
@@ -387,10 +387,10 @@ def hub():
              HUB, extra=ld)
     p += '<div class="wrap">\n' + topbar(home=False) + hero()
     p += f"""<nav class="tabs" aria-label="{html.escape('Sections')}">
-<a href="#invitation" aria-selected="true">{two("Invitation", "ఆహ్వానం")}</a>
-<a href="#attend" aria-selected="false">{two("Attend", "హాజరు")}</a>
-<a href="#support" aria-selected="false">{two("Support", "సహకారం")}</a>
-<a href="#share" aria-selected="false">{two("Share", "పంచుకోండి")}</a>
+<a href="#invitation" aria-current="true">{two("Invitation", "ఆహ్వానం")}</a>
+<a href="#attend">{two("Attend", "హాజరు")}</a>
+<a href="#support">{two("Support", "సహకారం")}</a>
+<a href="#share">{two("Share", "పంచుకోండి")}</a>
 </nav>
 <main>
 <div class="panel on" id="invitation">
