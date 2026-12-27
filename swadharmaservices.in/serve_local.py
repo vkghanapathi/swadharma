@@ -25,6 +25,8 @@ ROOT = Path(__file__).parent
 EXACT = {
     "/network/professionals": "/network-professionals.html",
     "/network/temples": "/network-temples.html",
+    "/events/chandihoma": "/chandihoma.html",
+    "/events/atyagnishtoma": "/atyagnishtoma.html",
 }
 PREFIX = {
     "/services/": "/service.html",
