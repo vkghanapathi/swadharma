@@ -35,6 +35,10 @@
 !images/
 !images/*.jpg
 
+# Printable event flyers (Dockerfile: COPY flyers/*.pdf). Directory first, as above.
+!flyers/
+!flyers/*.pdf
+
 # There is deliberately no !*.json. The site serves no JSON — the pañcāṅga ships
 # as panchanga.data.js, covered by the rule above — and this workspace has
 # Firebase service-account keys sitting in neighbouring folders. A blanket
