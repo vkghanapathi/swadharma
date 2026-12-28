@@ -11,7 +11,7 @@ Text comes from VKG's pamphlet v6 (Telugu) and the v5 addendum A.1-A.10 (English
 Seva and Dakshina ids are live Swadharma booking services (seed-yaga-sevas.ts).
 Usage: python hub_build.py <swadharmaservices.in folder>
 """
-import sys, html, os, re
+import sys, html, os, re, json
 from urllib.parse import quote
 
 ROOT = sys.argv[1]
@@ -24,6 +24,13 @@ EVENT = "atyagnishtoma-soma-yaga-2027"
 DAKSHINA_ID = "782c9f91-334f-42fa-8d96-8e758a1a3c7a"
 ORGANISER = ("Sanatana Guru Sampradaya Pratishthanam", "సనాతన గురు సంప్రదాయ ప్రతిష్ఠానం")
 CREDIT = "Designed by VKG Foundation; Facilitated by Dharma Poshanam"
+# Quick Dakshina without registering (VKG 2026-12-28): India by UPI straight to the
+# Dharma Poshanam account; from abroad by Zelle, or card through the $108 Stripe
+# donation link used for the Chandi Homa (VKG: "Use Chandi Homa payment Link 108$").
+UPI_ID = "47403100012955@cnrb"
+UPI_NAME = "Dharma Poshanam"
+ZELLE = ("+12245395120", "+1 224 539 5120")
+STRIPE_108 = "https://donate.stripe.com/aFa14panDcwW3wF1FP7ok08"
 
 SEVAS = [
     ("Dīkṣaṇīyeṣṭi", "దీక్షణీయేష్టి", "6 Feb", "ఫిబ్రవరి 6", "15,000", 4, [("", "", "29203642-49a9-4c05-96c9-3c0720587039")]),
@@ -272,7 +279,11 @@ def sevas_block():
 def dakshina_block():
     return f"""<div class="dak">
 <h3>{two("Yaga Dakshina - one time", "యాగ దక్షిణ - ఒకేసారి")}</h3>
-<p>{two("A single offering towards the whole Yaga. Choose the day of the Yaga on which it is offered.", "యాగానికి ఒకేసారి సమర్పించే దక్షిణ. సమర్పించే యాగ దినాన్ని ఎంచుకోండి.")}</p>
+<p>{two("A single offering towards the whole Yaga. Two ways to offer it.", "యాగానికి ఒకేసారి సమర్పించే దక్షిణ. రెండు విధాలుగా సమర్పించవచ్చు.")}</p>
+<div class="quick"><h4>{two("1. Quick, without registering", "1. నమోదు లేకుండా, త్వరగా")}</h4>
+<p>{two("Name and place, then UPI in India, or Zelle or card from abroad.", "పేరు, ఊరు రాసి - భారతదేశంలో UPI, విదేశాల నుండి Zelle లేదా కార్డ్.")}</p>
+<a class="btn b1" href="/events/atyagnishtoma/give">{two("Offer without registering", "నమోదు లేకుండా సమర్పించండి")}</a></div>
+<h4>{two("2. With registration, for an emailed receipt", "2. నమోదుతో - ఈమెయిల్ రసీదుతో")}</h4>
 <div class="amt">
 <div><strong>₹10,251</strong><span>{two("In India: UPI, card or net banking", "భారతదేశంలో - UPI, కార్డ్ లేదా నెట్ బ్యాంకింగ్")}</span>
 <a class="btn b1 en" href="{PORTAL}/book/{DAKSHINA_ID}">Offer ₹10,251</a><a class="btn b1 te" href="{PORTAL}/te/book/{DAKSHINA_ID}">₹10,251 సమర్పించండి</a></div>
@@ -494,6 +505,7 @@ def hub():
 <p>{two("Pages ready to forward. Each opens in English or Telugu.", "పంపడానికి సిద్ధంగా ఉన్న పేజీలు. ప్రతి పేజీ ఇంగ్లీష్‌లో లేదా తెలుగులో తెరుచుకుంటుంది.")}</p>
 {share_item(two("The card", "కార్డు"), two("One page: the Yaga at a glance, register, book a Seva.", "ఒకే పేజీ - యాగం సంక్షిప్తంగా, నమోదు, సేవ బుకింగ్."), HUB + "/card", "Atyagnishtoma Soma Yaga, Pithapuram, 6 to 11 February 2027. Register and book a Seva:", "అత్యగ్నిష్టోమ సోమయాగం, పిఠాపురం, 2027 ఫిబ్రవరి 6 నుండి 11 వరకు. నమోదు, సేవ బుకింగ్:")}
 {share_item(two("Yaga Dakshina", "యాగ దక్షిణ"), two("One time: ₹10,251 in India, or $108 from abroad.", "ఒకేసారి - భారతదేశంలో ₹10,251, విదేశాల నుండి $108."), HUB + "/dakshina", "Atyagnishtoma Soma Yaga, Pithapuram, 6 to 11 February 2027. Offer the Yaga Dakshina, Rs 10,251 or $108:", "అత్యగ్నిష్టోమ సోమయాగం, పిఠాపురం. యాగ దక్షిణ ₹10,251 లేదా $108 సమర్పించండి:")}
+{share_item(two("Dakshina without registering", "నమోదు లేకుండా దక్షిణ"), two("Four taps: name, place, then UPI in India or Zelle / card from abroad.", "నాలుగు స్పర్శల్లో - పేరు, ఊరు, తర్వాత భారతదేశంలో UPI, విదేశాల నుండి Zelle / కార్డ్."), HUB + "/give", "Atyagnishtoma Soma Yaga, Pithapuram, 6 to 11 February 2027. Offer the Yaga Dakshina in four taps, no registration (Rs 10,251 by UPI, or $108):", "అత్యగ్నిష్టోమ సోమయాగం, పిఠాపురం. నమోదు లేకుండా నాలుగు స్పర్శల్లో యాగ దక్షిణ (₹10,251 UPI, లేదా $108):")}
 {share_item(two("The flyer", "కరపత్రం"), two("The A4 flyer in English and Telugu, to print or forward.", "ఇంగ్లీష్, తెలుగు A4 కరపత్రం - ముద్రించుకోవడానికి లేదా పంపడానికి."), HUB + "/flyer", "Atyagnishtoma Soma Yaga, Pithapuram, 6 to 11 February 2027. The flyer:", "అత్యగ్నిష్టోమ సోమయాగం, పిఠాపురం. కరపత్రం:")}
 {share_item(two("This page", "ఈ పేజీ"), two("The full invitation, with all four sections.", "పూర్తి ఆహ్వానం, నాలుగు విభాగాలతో."), HUB, "Atyagnishtoma Soma Yaga, Pithapuram, 6 to 11 February 2027:", "అత్యగ్నిష్టోమ సోమయాగం, పిఠాపురం, 2027 ఫిబ్రవరి 6 నుండి 11 వరకు:")}
 </div>
@@ -528,6 +540,112 @@ def dakshina_page():
 </main>
 """
     p += footer() + "</div>\n" + tail(LANG_JS)
+    return p
+
+
+GIVE_CSS = """
+.give button{font:inherit;font-size:19px;cursor:pointer}
+.give label{display:block;font-weight:700;margin:16px 0 6px}
+.give input{display:block;width:100%;box-sizing:border-box;min-height:56px;font:inherit;font-size:22px;padding:8px 14px;border:2px solid #9AA9A1;border-radius:12px;background:#fff;color:var(--ink)}
+.give input:focus{outline:3px solid var(--gold);border-color:var(--g)}
+.give .where{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.give .where button{min-height:72px;font:inherit;font-size:20px;font-weight:700;border-radius:14px;border:2px solid var(--g);background:#fff;color:var(--g);cursor:pointer;padding:8px}
+.give .where button small{display:block;font-weight:400;font-size:18px}
+.give .where button[aria-pressed=true]{background:var(--g);color:#fff}
+.give .pay{margin-top:20px;padding:18px;border-radius:14px;background:var(--hi)}
+.give .pay[hidden]{display:none}
+.give .big{font-size:34px;font-weight:700;margin:0 0 8px}
+.give .qr{background:#fff;padding:12px;border-radius:12px;width:max-content;max-width:100%;margin:12px auto}
+.give .qr svg{display:block;width:240px;height:240px}
+.give .line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.give .line code{font-family:inherit;font-size:20px;background:#fff;padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
+.give .err{color:#9B1C1C;font-weight:700;margin-top:12px}
+.give .or{margin:18px 0 6px;font-weight:700}
+"""
+
+GIVE_JS = """
+(function(){
+var UPI=%(upi)s, PN=%(pn)s, ZELLE=%(zelle)s;
+var nm=document.getElementById('nm'), pl=document.getElementById('pl'), err=document.getElementById('err');
+var te=function(){return document.documentElement.lang==='te'};
+function note(){return ('Yaga Dakshina - '+nm.value.trim()+', '+pl.value.trim()).slice(0,70)}
+function ok(){
+  if(nm.value.trim().length<2||pl.value.trim().length<2){
+    err.textContent=te()?'దయచేసి మీ పేరు, ఊరు రాయండి.':'Please write your name and place.';
+    (nm.value.trim().length<2?nm:pl).focus();return false}
+  err.textContent='';return true}
+function show(where){
+  if(!ok())return;
+  document.querySelectorAll('.where button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.w===where))});
+  var india=document.getElementById('india'), abroad=document.getElementById('abroad');
+  india.hidden=where!=='in'; abroad.hidden=where!=='out';
+  if(where==='in'){
+    var uri='upi://pay?pa='+UPI+'&pn='+encodeURIComponent(PN)+'&am=10251&cu=INR&tn='+encodeURIComponent(note());
+    document.getElementById('upi').href=uri;
+    try{var q=qrcode(0,'M');q.addData(uri);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true,alt:'UPI QR'})}catch(e){}
+  }
+  document.querySelectorAll('.memo').forEach(function(m){m.textContent=note()});
+  var box=where==='in'?india:abroad; box.scrollIntoView({behavior:'smooth',block:'start'});
+  var first=box.querySelector('a.btn,button'); if(first)first.focus({preventScroll:true});
+}
+document.querySelectorAll('.where button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.w)})});
+function copy(text,btn){
+  var done=function(){var o=btn.textContent;btn.textContent=te()?'కాపీ అయింది':'Copied';setTimeout(function(){btn.textContent=o},2000)};
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,function(){prompt('',text)})}else{prompt('',text)}}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.copy; copy(k==='upi'?UPI:k==='zelle'?ZELLE:note(),b)})});
+})();
+"""
+
+
+def give_page():
+    url = HUB + "/give"
+    js = GIVE_JS % {"upi": json.dumps(UPI_ID), "pn": json.dumps(UPI_NAME), "zelle": json.dumps(ZELLE[0])}
+    p = head("Yaga Dakshina without registering: Atyagnishtoma Soma Yaga, Pithapuram",
+             "Offer the Yaga Dakshina in four taps, without registering: ₹10,251 by UPI in India, or $108 by Zelle or card from abroad.",
+             url, extra=f'<style>{GIVE_CSS}</style>\n<script src="/qrcode.js" defer></script>\n')
+    p += '<div class="wrap narrow">\n' + topbar() + hero(small=True)
+    p += f"""<main class="give">
+<h2>{two("Yaga Dakshina", "యాగ దక్షిణ")}</h2>
+<p>{two("No registration. Write your name and place, choose India or abroad, and pay.", "నమోదు అవసరం లేదు. మీ పేరు, ఊరు రాసి, భారతదేశం లేదా విదేశం ఎంచుకుని, చెల్లించండి.")}</p>
+<label for="nm">{two("Your name", "మీ పేరు")}</label>
+<input id="nm" autocomplete="name" maxlength="40" required>
+<label for="pl">{two("Your place (town or city)", "మీ ఊరు")}</label>
+<input id="pl" autocomplete="address-level2" maxlength="30" required>
+<div class="where" role="group" aria-label="{html.escape('Where are you paying from?')}">
+<button type="button" data-w="in" aria-pressed="false">{two("In India", "భారతదేశంలో")}<small>₹10,251 · UPI</small></button>
+<button type="button" data-w="out" aria-pressed="false">{two("Outside India", "విదేశాల నుండి")}<small>$108 · Zelle / {two("card", "కార్డ్")}</small></button>
+</div>
+<p class="err" id="err" role="alert"></p>
+
+<section class="pay" id="india" hidden aria-label="{html.escape('Pay in India')}">
+<p class="big">₹10,251</p>
+<a class="btn b1" id="upi" href="#">{two("Pay by UPI (GPay, PhonePe, Paytm, BHIM)", "UPI ద్వారా చెల్లించండి (GPay, PhonePe, Paytm, BHIM)")}</a>
+<p class="note">{two("On a phone this opens your UPI app with the amount and your name already filled in. On a computer, scan the code with your phone.", "ఫోన్‌లో మీ UPI యాప్ మొత్తం, మీ పేరుతో సహా తెరుచుకుంటుంది. కంప్యూటర్‌లో అయితే ఈ కోడ్‌ను ఫోన్‌తో స్కాన్ చేయండి.")}</p>
+<div class="qr" id="qr" aria-label="UPI QR"></div>
+<div class="line"><span>{two("UPI ID", "UPI ID")}</span><code>{UPI_ID}</code><button class="bk" type="button" data-copy="upi">{two("Copy", "కాపీ")}</button></div>
+<div class="line"><span>{two("Note", "వివరణ")}</span><code class="memo"></code></div>
+<p class="note">{two("Received by Dharma Poshanam.", "ధర్మ పోషణం స్వీకరిస్తుంది.")}</p>
+</section>
+
+<section class="pay" id="abroad" hidden aria-label="{html.escape('Pay from abroad')}">
+<p class="big">$108</p>
+<h3>{two("Zelle, from the USA", "Zelle (అమెరికా నుండి)")}</h3>
+<div class="line"><code>{ZELLE[1]}</code><button class="bk" type="button" data-copy="zelle">{two("Copy Zelle number", "Zelle నంబరు కాపీ")}</button></div>
+<div class="line"><span>{two("Write in the memo", "మెమోలో రాయండి")}</span><code class="memo"></code><button class="bk" type="button" data-copy="memo">{two("Copy", "కాపీ")}</button></div>
+<p class="or">{two("Or by card, on Stripe's secure page", "లేదా కార్డ్‌తో, Stripe సురక్షిత పేజీలో")}</p>
+<a class="btn b2" href="{STRIPE_108}">{two("Pay $108 by card", "$108 కార్డ్‌తో చెల్లించండి")}</a>
+<p class="note">{two("Received by Dharma Poshanam.", "ధర్మ పోషణం స్వీకరిస్తుంది.")}</p>
+</section>
+
+<section>
+<p class="note">{two("For an emailed receipt kept in your account, use the registered route instead:", "ఈమెయిల్ రసీదు, ఖాతాలో భద్రపరచడం కావాలంటే నమోదుతో చెల్లించండి -")} <a href="/events/atyagnishtoma/dakshina">{two("Yaga Dakshina with registration", "నమోదుతో యాగ దక్షిణ")}</a></p>
+<h3>{two("Questions", "సందేహాలకు")}</h3>
+{contacts()}
+</section>
+</main>
+"""
+    p += footer() + "</div>\n" + tail(LANG_JS, js)
     return p
 
 
@@ -591,7 +709,8 @@ def card_page():
 
 
 for name, fn in [("atyagnishtoma.html", hub), ("atyagnishtoma-dakshina.html", dakshina_page),
-                 ("atyagnishtoma-flyer.html", flyer_page), ("atyagnishtoma-card.html", card_page)]:
+                 ("atyagnishtoma-flyer.html", flyer_page), ("atyagnishtoma-card.html", card_page),
+                 ("atyagnishtoma-give.html", give_page)]:
     out = fn()
     with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
