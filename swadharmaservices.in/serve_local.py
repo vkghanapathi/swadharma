@@ -28,6 +28,7 @@ EXACT = {
     "/events/chandihoma": "/chandihoma.html",
     "/events/atyagnishtoma": "/atyagnishtoma.html",
     "/events/atyagnishtoma/card": "/atyagnishtoma-card.html",
+    "/events/atyagnishtoma/give": "/atyagnishtoma-give.html",
     "/events/atyagnishtoma/": "/atyagnishtoma.html",
     "/events/atyagnishtoma/dakshina": "/atyagnishtoma-dakshina.html",
     "/events/atyagnishtoma/flyer": "/atyagnishtoma-flyer.html",
