@@ -65,15 +65,16 @@ CSS = """
 @font-face{font-family:"Rozha One";font-display:swap;src:url(/chandihoma-rozha-one.woff2) format("woff2")}
 @font-face{font-family:"Mukta";font-weight:400;font-display:swap;src:url(/chandihoma-mukta-400.woff2) format("woff2")}
 @font-face{font-family:"Mukta";font-weight:700;font-display:swap;src:url(/chandihoma-mukta-700.woff2) format("woff2")}
+@font-face{font-family:"VijayaDV";font-display:swap;src:url(/vijayadv.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+E000-F8FF}
 @font-face{font-family:"Anek Telugu";font-weight:100 800;font-display:swap;src:url(/anek-telugu.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+200C-200D,U+25CC}
 :root{--g:#1C4A37;--gold:#F2B632;--fl:#C93F17;--ink:#17271F;--line:#B9C7BF;--hi:#FCEBC0;--link:#1d5a9e;--mut:#3D5247}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{margin:0;background:#EEF2EF;color:var(--ink);font:20px/1.55 "Mukta","Anek Telugu",system-ui,sans-serif}
+body{margin:0;background:#EEF2EF;color:var(--ink);font:20px/1.55 "VijayaDV","Mukta","Anek Telugu",system-ui,sans-serif}
 a{color:var(--link)}
 .te{display:none} html[lang=te] .te{display:revert} html[lang=te] .en{display:none}
 .btn.te,.bk.te{display:none} html[lang=te] .btn.te,html[lang=te] .bk.te{display:inline-flex}
-html[lang=te] body{font-family:"Anek Telugu","Mukta",system-ui,sans-serif}
+html[lang=te] body{font-family:"VijayaDV","Anek Telugu","Mukta",system-ui,sans-serif}
 .wrap{max-width:860px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 0 1px var(--line)}
 .narrow{max-width:560px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--g)}
@@ -84,8 +85,8 @@ html[lang=te] body{font-family:"Anek Telugu","Mukta",system-ui,sans-serif}
 header.hero{background:var(--g);color:#fff;text-align:center;padding:8px 20px 28px}
 .inv{color:var(--gold);font-size:19px;margin:0}
 .org{margin:8px 0 0;font-size:22px;font-weight:700;color:var(--gold)}
-h1{font-family:"Rozha One","Anek Telugu",serif;font-weight:400;font-size:42px;line-height:1.1;margin:10px 0 6px;color:#fff}
-html[lang=te] h1{font-family:"Anek Telugu",serif;font-weight:700}
+h1{font-family:"VijayaDV","Rozha One","Anek Telugu",serif;font-weight:400;font-size:42px;line-height:1.1;margin:10px 0 6px;color:#fff}
+html[lang=te] h1{font-family:"VijayaDV","Anek Telugu",serif;font-weight:700}
 .tag{margin:0;font-size:20px;color:#E6EFE9}
 .when{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:22px;padding:6px 16px;border-radius:10px;margin:12px 0 6px}
 .at{margin:6px 0 0;font-size:20px}
@@ -99,7 +100,7 @@ main{padding:18px 20px 8px}
 h2{font-size:28px;margin:22px 0 10px;color:var(--g);line-height:1.2}
 h3{font-size:22px;margin:18px 0 6px;color:var(--fl)}
 p{margin:8px 0}
-.quote{font-family:"Mukta",serif;background:var(--hi);border-left:5px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0}
+.quote{font-family:"VijayaDV","Mukta",serif;background:var(--hi);border-left:5px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0}
 .quote small{display:block;font-size:18px;color:var(--mut)}
 .btns{display:grid;gap:12px;margin:12px 0 18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:21px;text-align:center}
