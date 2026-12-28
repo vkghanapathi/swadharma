@@ -35,7 +35,11 @@ html[lang=te] body{font-family:"VijayaDV","Anek Telugu","Mukta",system-ui,sans-s
 .narrow{max-width:560px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--g)}
 .top a.home{color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:56px}
-.langs{display:flex;gap:8px}
+.langs{display:flex;gap:8px;align-items:center}
+.top a.give{display:inline-flex;align-items:center;min-height:56px;padding:0 14px;border-radius:12px;background:var(--fl);color:#fff;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.lang .short{display:none}
+.top a.give[aria-current=page]{background:var(--gold);color:var(--ink)}
+@media (max-width:430px){.top{padding:8px 10px;gap:6px}.langs{gap:6px}.lang{min-width:0;padding:0 10px}.top a.give{padding:0 10px}.top a.home{font-size:18px}.lang .full{display:none}.lang .short{display:inline}.lang{min-width:48px}}
 .lang{min-height:56px;min-width:64px;padding:0 16px;border:2px solid var(--gold);background:transparent;color:#fff;font:inherit;font-size:19px;border-radius:12px;cursor:pointer}
 .lang[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 header.hero{background:var(--g);color:#fff;text-align:center;padding:8px 20px 28px}
@@ -100,7 +104,7 @@ footer .credit{font-size:18px;color:var(--mut);margin:0}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="home" href="/events"><span class="en">← Events</span><span class="te">← కార్యక్రమాలు</span></a><div class="langs"><button class="lang" data-l="en" aria-pressed="true">English</button><button class="lang" data-l="te" aria-pressed="false">తెలుగు</button></div></div>
+<div class="top"><a class="home" href="/events"><span class="en">← Events</span><span class="te">← కార్యక్రమాలు</span></a><div class="langs"><a class="give" href="/events/atyagnishtoma/give"><span class="en">Dakshina</span><span class="te">దక్షిణ</span></a><button class="lang" data-l="en" aria-pressed="true" aria-label="English"><span class="full">English</span><span class="short" aria-hidden="true">EN</span></button><button class="lang" data-l="te" aria-pressed="false" aria-label="తెలుగు"><span class="full">తెలుగు</span><span class="short" aria-hidden="true">తె</span></button></div></div>
 <header class="hero">
 <p class="inv">॥ శ్రీ గురుభ్యో నమః ॥</p>
 <p class="org"><span class="en">Sanatana Guru Sampradaya Pratishthanam</span><span class="te">సనాతన గురు సంప్రదాయ ప్రతిష్ఠానం</span></p>
@@ -248,7 +252,7 @@ footer .credit{font-size:18px;color:var(--mut);margin:0}
 <p><span class="en">Sri Datta Nagar, Agraharam, Pithapuram 533450, Kakinada District, Andhra Pradesh</span><span class="te">శ్రీ దత్త నగర్, అగ్రహారం, పిఠాపురం 533450, కాకినాడ జిల్లా, ఆంధ్రప్రదేశ్</span><br>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Sripadavallabha+Anagha+Datta+Kshetram+Pithapuram"><span class="en">Find it on the map</span><span class="te">మ్యాప్‌లో చూడండి</span></a> · <a href="https://www.anaghadattakshetram.org">www.anaghadattakshetram.org</a></p>
 <h3><span class="en">Contact</span><span class="te">సంప్రదించండి</span></h3>
-<ul class="contacts"><li><span><span class="en">Kshetram</span><span class="te">క్షేత్రం</span></span><a href="tel:+918096250855">+91 80962 50855</a></li><li><span><span class="en">D Srikant</span><span class="te">డి. శ్రీకాంత్</span></span><a href="tel:+916281415422">+91 62814 15422</a></li><li><span><span class="en">T Rama Krishna</span><span class="te">టి. రామకృష్ణ</span></span><a href="tel:+918125725557">+91 81257 25557</a></li></ul>
+<ul class="contacts"><li><span><span class="en">D Srikant</span><span class="te">డి. శ్రీకాంత్</span></span><a href="tel:+916281415422">+91 62814 15422</a></li><li><span><span class="en">T Rama Krishna</span><span class="te">టి. రామకృష్ణ</span></span><a href="tel:+918125725557">+91 81257 25557</a></li></ul>
 </div>
 
 <div class="panel" id="support">
@@ -284,7 +288,7 @@ footer .credit{font-size:18px;color:var(--mut);margin:0}
 <li><div class="sv"><b><span class="en">Maitrāvaruṇeṣṭi</span><span class="te">మైత్రావరుణేష్టి</span></b><span class="meta"><span class="en">11 Feb</span><span class="te">ఫిబ్రవరి 11</span> · ₹15,000 · <span class="en">4 places</span><span class="te">4 స్థానాలు</span></span></div><div class="bks"><a class="bk en" href="https://swadharma.dharmaposhanam.in/book/3f814d04-c207-4e9c-b122-4cfdaeb63541">Book</a><a class="bk te" href="https://swadharma.dharmaposhanam.in/te/book/3f814d04-c207-4e9c-b122-4cfdaeb63541">బుక్ చేయండి</a></div></li></ul>
 <p class="note"><span class="en">To book a Seva, please have the name, gotra, nakshatra, postal address and phone number ready.</span><span class="te">సేవ నమోదుకు పేరు, గోత్రం, నక్షత్రం, చిరునామా, ఫోన్ నంబరు సిద్ధంగా ఉంచుకోండి.</span></p>
 <h3><span class="en">Questions</span><span class="te">సందేహాలకు</span></h3>
-<ul class="contacts"><li><span><span class="en">Kshetram</span><span class="te">క్షేత్రం</span></span><a href="tel:+918096250855">+91 80962 50855</a></li><li><span><span class="en">D Srikant</span><span class="te">డి. శ్రీకాంత్</span></span><a href="tel:+916281415422">+91 62814 15422</a></li><li><span><span class="en">T Rama Krishna</span><span class="te">టి. రామకృష్ణ</span></span><a href="tel:+918125725557">+91 81257 25557</a></li></ul>
+<ul class="contacts"><li><span><span class="en">D Srikant</span><span class="te">డి. శ్రీకాంత్</span></span><a href="tel:+916281415422">+91 62814 15422</a></li><li><span><span class="en">T Rama Krishna</span><span class="te">టి. రామకృష్ణ</span></span><a href="tel:+918125725557">+91 81257 25557</a></li></ul>
 </div>
 
 <div class="panel" id="share">
