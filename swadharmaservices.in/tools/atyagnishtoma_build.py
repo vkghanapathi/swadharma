@@ -46,6 +46,12 @@ SEVAS = [
     ("Maitrāvaruṇeṣṭi", "మైత్రావరుణేష్టి", "11 Feb", "ఫిబ్రవరి 11", "15,000", 4, [("", "", "3f814d04-c207-4e9c-b122-4cfdaeb63541")]),
 ]
 
+# Deep links: /events/atyagnishtoma#seva-<slug> and #day-<date>. These are sent out
+# in messages, so a slug must not change once published. Same order as SEVAS.
+SEVA_SLUGS = ["dikshaniyeshti", "diksha-vastra", "atithyeshti", "pravargya", "upasad", "subrahmanyahvana",
+              "savana", "stotra-shastra", "shodashi", "varuneshti", "maitravaruneshti"]
+assert len(SEVA_SLUGS) == len(SEVAS) == len(set(SEVA_SLUGS))
+
 DAYS = [
     ("6 Sat", "6 శని", "Agnyadhanam, Ritvig-varanam, Dikshaniyeshti, Diksha", "అగ్న్యాధానం, ఋత్విగ్వరణం, దీక్షణీయేష్టి, దీక్ష"),
     ("7 Sun", "7 ఆది", "Prayaniyeshti, Somakrayam, Atithyeshti, Pravargyam, Upasad", "ప్రాయణీయేష్టి, సోమక్రయం, ఆతిథ్యేష్టి, ప్రవర్గ్యం, ఉపసత్తు"),
@@ -124,6 +130,8 @@ ul.sevas{list-style:none;padding:0;margin:0} ul.sevas li{padding:12px 0;border-b
 .sv b{display:block;font-size:21px} .meta{display:block;font-size:18px;color:var(--mut)}
 .bks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .bk{display:inline-flex;align-items:center;min-height:56px;padding:0 18px;border-radius:12px;background:var(--hi);color:var(--ink);font-weight:700;text-decoration:none;border:2px solid var(--gold)}
+.cp{background:#fff;border-color:var(--line);color:var(--g);font:inherit;font-weight:700;cursor:pointer} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.js li:target,.js details:target,.js #dakshina:target{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
 .note{font-size:18px;background:var(--hi);padding:10px 12px;border-radius:10px;margin:10px 0 0}
 .dak{border:3px solid var(--gold);border-radius:16px;padding:16px;margin:10px 0;background:#FFFBF0}
 .amt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
@@ -173,12 +181,27 @@ var a=document.querySelector('nav.tabs a[href="#'+t+'"]');if(a){if(t===id)a.setA
 if(scroll){var h=document.querySelector('header.hero');var top=h?h.offsetTop+h.offsetHeight:0;if(window.scrollY>top)window.scrollTo({top:top,behavior:'instant'})}}
 function fromHash(scroll){var h=location.hash.slice(1);var el=h?document.getElementById(h):null;
 var panel=el?(el.classList.contains('panel')?el:el.closest('.panel')):null;show(panel?panel.id:'invitation',false);
+if(el&&el.tagName==='DETAILS')el.open=true;
 if(el&&!el.classList.contains('panel'))el.scrollIntoView();else if(scroll&&panel)show(panel.id,true)}
 document.querySelectorAll('nav.tabs a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);
 history.replaceState(null,'','#'+id);show(id,true)})});
 document.querySelectorAll('a[data-tab]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var id=a.dataset.tab;history.replaceState(null,'','#'+id);show(id,true)})});
 window.addEventListener('hashchange',function(){fromHash(true)});fromHash(false);
+/* The page grows when its fonts arrive: go to the linked place again, unless the reader has moved. */
+var moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(function(t){window.addEventListener(t,function(){moved=true},{once:true,passive:true})});
+if(location.hash&&document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!moved)fromHash(false)});
 })();
+"""
+
+LINK_JS = """
+(function(){
+document.querySelectorAll('button[data-link]').forEach(function(b){b.addEventListener('click',function(){
+var te=document.documentElement.lang==='te';var u=b.dataset.link;if(te)u=u.replace('#','?lang=te#');
+var l=b.querySelector('.lbl');if(!b.dataset.t)b.dataset.t=l.innerHTML;
+function say(x){l.textContent=x;clearTimeout(b._t);b._t=setTimeout(function(){l.innerHTML=b.dataset.t},2500)}
+function old(){var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}i.remove();b.focus({preventScroll:true});say(ok?(te?'కాపీ అయింది':'Copied'):u)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){say(te?'కాపీ అయింది':'Copied')},old);else old();
+})})})();
 """
 
 
@@ -262,23 +285,31 @@ def days():
     return '<ol class="days">' + "".join(f'<li><b>{two(a, b)}</b> · {two(c, d)}</li>' for a, b, c, d in DAYS) + "</ol>"
 
 
-def seva_rows():
+def copy_link(anchor, name_en, name_te):
+    """A button that copies the deep link; the hub's LINK_JS adds ?lang=te for a Telugu reader."""
+    return (f'<button type="button" class="bk cp" data-link="{HUB}#{anchor}">'
+            f'<span class="lbl">{two("Copy link", "లింక్ కాపీ చేయండి")}</span><span class="sr">{two(": " + name_en, ": " + name_te)}</span></button>')
+
+
+def seva_rows(links_on=False):
     out = []
-    for en, te, den, dte, price, places, books in SEVAS:
+    for slug, (en, te, den, dte, price, places, books) in zip(SEVA_SLUGS, SEVAS):
         links = []
         for len_, lte, sid in books:
             lab_en = f"Book {len_}" if len_ else "Book"
             lab_te = f"{lte} బుక్ చేయండి" if lte else "బుక్ చేయండి"
             links.append(f'<a class="bk en" href="{PORTAL}/book/{sid}">{html.escape(lab_en)}</a>'
                          f'<a class="bk te" href="{PORTAL}/te/book/{sid}">{html.escape(lab_te)}</a>')
-        out.append(f'<li><div class="sv"><b>{two(en, te)}</b><span class="meta">{two(den, dte)} · ₹{price} · {two(f"{places} places", f"{places} స్థానాలు")}</span></div>'
+        if links_on:
+            links.append(copy_link(f"seva-{slug}", en, te))
+        out.append(f'<li id="seva-{slug}"><div class="sv"><b>{two(en, te)}</b><span class="meta">{two(den, dte)} · ₹{price} · {two(f"{places} places", f"{places} స్థానాలు")}</span></div>'
                    f'<div class="bks">{"".join(links)}</div></li>')
     return '<ul class="sevas">' + "\n".join(out) + "</ul>"
 
 
-def sevas_block():
+def sevas_block(links_on=False):
     return f"""<p>{two("Each session takes up to four sponsors; one place is one family. Sign in or sign up, choose the date, and pay securely online.", "ఒక్కో సేవలో గరిష్ఠంగా నలుగురు దాతలు పాల్గొనవచ్చు. ఒక దాత స్థానం ఒక కుటుంబానికి వర్తిస్తుంది. సైన్ ఇన్ లేదా సైన్ అప్ చేసి, తేదీ ఎంచుకుని, ఆన్‌లైన్‌లో సురక్షితంగా చెల్లించండి.")}</p>
-{seva_rows()}
+{seva_rows(links_on)}
 <p class="note">{two("To book a Seva, please have the name, gotra, nakshatra, postal address and phone number ready.", "సేవ నమోదుకు పేరు, గోత్రం, నక్షత్రం, చిరునామా, ఫోన్ నంబరు సిద్ధంగా ఉంచుకోండి.")}</p>"""
 
 
@@ -429,9 +460,11 @@ def procedure():
     days = []
     for i, ((hen, hte), (a, b, c, d)) in enumerate(zip(DAY_HEAD, DAYS)):
         te_lines = "".join(f"<li>{x}</li>" for x in DAY_TE[i])
-        days.append(f"""<details class="day"><summary><b>{two(hen, hte)}</b>{two(c, d)}</summary><div class="body">
+        n = a.split()[0]
+        days.append(f"""<details class="day" id="day-{n}"><summary><b>{two(hen, hte)}</b>{two(c, d)}</summary><div class="body">
 <div class="en">{proc_en(i)}</div>
 <div class="te"><ol class="proc">{te_lines}</ol><details class="sub"><summary>విధానం వివరంగా (ఇంగ్లీష్‌లో)</summary>{proc_en(i)}</details></div>
+<div class="bks">{copy_link(f"day-{n}", hen, hte)}</div>
 </div></details>""")
     return f"""<section id="procedure">
 <h3>{two("Day by day, with the procedure", "రోజువారీ కార్యక్రమం, యాగ విధానం")}</h3>
@@ -461,7 +494,7 @@ def hub():
          "url": HUB, "isAccessibleForFree": True}
     import json
     ld = f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n'
-    p = head("Atyagnishtoma Soma Yaga, Pithapuram: 6 to 11 February 2027",
+    p = head("Atyagnishtoma Soma Yaga - Pithapuram",
              "Atyagnishtoma Soma Yaga at Sripadavallabha Anagha Datta Kshetram, Pithapuram, 6 to 11 February 2027: the invitation, how to attend, Sevas and the Yaga Dakshina, and pages to share.",
              HUB, extra=ld)
     p += '<div class="wrap">\n' + topbar(home=False) + hero()
@@ -489,19 +522,19 @@ def hub():
 <h3>{two("Day by day", "రోజువారీ కార్యక్రమం")}</h3>
 {days()}
 <p class="note">{two("Sutya day, Wednesday 10 February: the Shodashi Stotra begins as the sun is half set. On Thursday 11 February, all may take part in the Avabhritha Snanam.", "సుత్యా దినం, ఫిబ్రవరి 10 (బుధవారం) - సూర్యుడు సగం అస్తమించే వేళ షోడశి స్తోత్రం ప్రారంభమవుతుంది. ఫిబ్రవరి 11 (గురువారం) అవభృథ స్నానంలో అందరూ పాల్గొనవచ్చు.")}</p>
-<h3>{two("The venue", "వేదిక")}</h3>
+<h3 id="venue">{two("The venue", "వేదిక")}</h3>
 <p><strong>{two("Sripadavallabha Anagha Datta Kshetram", "శ్రీపాదవల్లభ అనఘదత్త క్షేత్రం")}</strong></p>
 {venue()}
-<h3>{two("Contact", "సంప్రదించండి")}</h3>
+<h3 id="contact">{two("Contact", "సంప్రదించండి")}</h3>
 {contacts()}
 </div>
 
 <div class="panel" id="support">
 <h2>{two("Support", "సహకారం")}</h2>
 <p>{two("Sponsors are named in the sankalpa, receive the yajna prasada and take part in the Avabhritha. Payments are received by Dharma Poshanam, through the Swadharma booking portal; a receipt is emailed.", "దాతల పేర్లు సంకల్పంలో చెప్పబడతాయి; వారికి యజ్ఞ ప్రసాదం అందుతుంది; అవభృథ స్నానంలో పాల్గొనవచ్చు. చెల్లింపులను స్వధర్మ బుకింగ్ పోర్టల్ ద్వారా ధర్మ పోషణం స్వీకరిస్తుంది; రసీదు ఈమెయిల్‌లో వస్తుంది.")}</p>
-{dakshina_block()}
+<div id="dakshina">{dakshina_block()}</div>
 <h3 id="sevas">{two("Sevas", "సేవలు")}</h3>
-{sevas_block()}
+{sevas_block(True)}
 <h3>{two("Questions", "సందేహాలకు")}</h3>
 {contacts()}
 </div>
@@ -517,7 +550,7 @@ def hub():
 </div>
 </main>
 """
-    p += footer() + "</div>\n" + tail(LANG_JS, TABS_JS)
+    p += footer() + "</div>\n" + tail(LANG_JS, TABS_JS, LINK_JS)
     return p
 
 
