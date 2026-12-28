@@ -34,7 +34,11 @@ html[lang=te] body{font-family:"VijayaDV","Anek Telugu","Mukta",system-ui,sans-s
 .narrow{max-width:560px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--g)}
 .top a.home{color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:56px}
-.langs{display:flex;gap:8px}
+.langs{display:flex;gap:8px;align-items:center}
+.top a.give{display:inline-flex;align-items:center;min-height:56px;padding:0 14px;border-radius:12px;background:var(--fl);color:#fff;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.lang .short{display:none}
+.top a.give[aria-current=page]{background:var(--gold);color:var(--ink)}
+@media (max-width:430px){.top{padding:8px 10px;gap:6px}.langs{gap:6px}.lang{min-width:0;padding:0 10px}.top a.give{padding:0 10px}.top a.home{font-size:18px}.lang .full{display:none}.lang .short{display:inline}.lang{min-width:48px}}
 .lang{min-height:56px;min-width:64px;padding:0 16px;border:2px solid var(--gold);background:transparent;color:#fff;font:inherit;font-size:19px;border-radius:12px;cursor:pointer}
 .lang[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 header.hero{background:var(--g);color:#fff;text-align:center;padding:8px 20px 28px}
@@ -99,7 +103,7 @@ footer .credit{font-size:18px;color:var(--mut);margin:0}
 </head>
 <body>
 <div class="wrap narrow">
-<div class="top"><a class="home" href="/events/atyagnishtoma"><span class="en">← The Yaga</span><span class="te">← యాగం</span></a><div class="langs"><button class="lang" data-l="en" aria-pressed="true">English</button><button class="lang" data-l="te" aria-pressed="false">తెలుగు</button></div></div>
+<div class="top"><a class="home" href="/events/atyagnishtoma"><span class="en">← The Yaga</span><span class="te">← యాగం</span></a><div class="langs"><a class="give" href="/events/atyagnishtoma/give"><span class="en">Dakshina</span><span class="te">దక్షిణ</span></a><button class="lang" data-l="en" aria-pressed="true" aria-label="English"><span class="full">English</span><span class="short" aria-hidden="true">EN</span></button><button class="lang" data-l="te" aria-pressed="false" aria-label="తెలుగు"><span class="full">తెలుగు</span><span class="short" aria-hidden="true">తె</span></button></div></div>
 <header class="hero">
 <p class="inv">॥ శ్రీ గురుభ్యో నమః ॥</p>
 <p class="org"><span class="en">Sanatana Guru Sampradaya Pratishthanam</span><span class="te">సనాతన గురు సంప్రదాయ ప్రతిష్ఠానం</span></p>
@@ -154,7 +158,7 @@ footer .credit{font-size:18px;color:var(--mut);margin:0}
 <p><strong><span class="en">All are welcome. Witness the Yaga, take part in the Avabhritha Snanam, and receive the grace of Sri Dattatreya.</span><span class="te">అందరూ విచ్చేసి యాగాన్ని దర్శించి, అవభృథ స్నానంలో పాల్గొని, శ్రీ దత్తాత్రేయుని అనుగ్రహానికి పాత్రులు కండి.</span></strong></p>
 <p><span class="en">Sri Datta Nagar, Agraharam, Pithapuram 533450, Kakinada District, Andhra Pradesh</span><span class="te">శ్రీ దత్త నగర్, అగ్రహారం, పిఠాపురం 533450, కాకినాడ జిల్లా, ఆంధ్రప్రదేశ్</span><br>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Sripadavallabha+Anagha+Datta+Kshetram+Pithapuram"><span class="en">Find it on the map</span><span class="te">మ్యాప్‌లో చూడండి</span></a> · <a href="https://www.anaghadattakshetram.org">www.anaghadattakshetram.org</a></p>
-<ul class="contacts"><li><span><span class="en">Kshetram</span><span class="te">క్షేత్రం</span></span><a href="tel:+918096250855">+91 80962 50855</a></li><li><span><span class="en">D Srikant</span><span class="te">డి. శ్రీకాంత్</span></span><a href="tel:+916281415422">+91 62814 15422</a></li><li><span><span class="en">T Rama Krishna</span><span class="te">టి. రామకృష్ణ</span></span><a href="tel:+918125725557">+91 81257 25557</a></li></ul>
+<ul class="contacts"><li><span><span class="en">D Srikant</span><span class="te">డి. శ్రీకాంత్</span></span><a href="tel:+916281415422">+91 62814 15422</a></li><li><span><span class="en">T Rama Krishna</span><span class="te">టి. రామకృష్ణ</span></span><a href="tel:+918125725557">+91 81257 25557</a></li></ul>
 </section>
 </main>
 <footer>

@@ -55,8 +55,8 @@ DAYS = [
     ("11 Thu", "11 గురు", "Avabhritha Snanam, Udayaniyeshti, conclusion of the Yaga", "అవభృథ స్నానం, ఉదయనీయేష్టి, యాగ సమాప్తి"),
 ]
 
-CONTACTS = [("Kshetram", "క్షేత్రం", "+918096250855", "+91 80962 50855"),
-            ("D Srikant", "డి. శ్రీకాంత్", "+916281415422", "+91 62814 15422"),
+# The Kshetram's number is off every page for now (VKG 2026-12-28).
+CONTACTS = [("D Srikant", "డి. శ్రీకాంత్", "+916281415422", "+91 62814 15422"),
             ("T Rama Krishna", "టి. రామకృష్ణ", "+918125725557", "+91 81257 25557")]
 
 
@@ -86,7 +86,11 @@ html[lang=te] body{font-family:"VijayaDV","Anek Telugu","Mukta",system-ui,sans-s
 .narrow{max-width:560px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--g)}
 .top a.home{color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:56px}
-.langs{display:flex;gap:8px}
+.langs{display:flex;gap:8px;align-items:center}
+.top a.give{display:inline-flex;align-items:center;min-height:56px;padding:0 14px;border-radius:12px;background:var(--fl);color:#fff;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.lang .short{display:none}
+.top a.give[aria-current=page]{background:var(--gold);color:var(--ink)}
+@media (max-width:430px){.top{padding:8px 10px;gap:6px}.langs{gap:6px}.lang{min-width:0;padding:0 10px}.top a.give{padding:0 10px}.top a.home{font-size:18px}.lang .full{display:none}.lang .short{display:inline}.lang{min-width:48px}}
 .lang{min-height:56px;min-width:64px;padding:0 16px;border:2px solid var(--gold);background:transparent;color:#fff;font:inherit;font-size:19px;border-radius:12px;cursor:pointer}
 .lang[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 header.hero{background:var(--g);color:#fff;text-align:center;padding:8px 20px 28px}
@@ -203,9 +207,11 @@ def head(title, desc, url, image=f"{SITE}/images/atyagnishtoma-card.jpg", extra=
 """
 
 
-def topbar(home=True):
+def topbar(home=True, here=""):
     h = f'<a class="home" href="/events/atyagnishtoma">{two("← The Yaga", "← యాగం")}</a>' if home else '<a class="home" href="/events">' + two("← Events", "← కార్యక్రమాలు") + '</a>'
-    return f'<div class="top">{h}<div class="langs"><button class="lang" data-l="en" aria-pressed="true">English</button><button class="lang" data-l="te" aria-pressed="false">తెలుగు</button></div></div>\n'
+    cur = ' aria-current="page"' if here == "give" else ""
+    give = f'<a class="give" href="/events/atyagnishtoma/give"{cur}>{two("Dakshina", "దక్షిణ")}</a>'
+    return f'<div class="top">{h}<div class="langs">{give}<button class="lang" data-l="en" aria-pressed="true" aria-label="English"><span class="full">English</span><span class="short" aria-hidden="true">EN</span></button><button class="lang" data-l="te" aria-pressed="false" aria-label="తెలుగు"><span class="full">తెలుగు</span><span class="short" aria-hidden="true">తె</span></button></div></div>\n'
 
 
 def hero(small=False):
@@ -604,7 +610,7 @@ def give_page():
     p = head("Yaga Dakshina without registering: Atyagnishtoma Soma Yaga, Pithapuram",
              "Offer the Yaga Dakshina in four taps, without registering: ₹10,251 by UPI in India, or $108 by Zelle or card from abroad.",
              url, extra=f'<style>{GIVE_CSS}</style>\n<script src="/qrcode.js" defer></script>\n')
-    p += '<div class="wrap narrow">\n' + topbar() + hero(small=True)
+    p += '<div class="wrap narrow">\n' + topbar(here="give") + hero(small=True)
     p += f"""<main class="give">
 <h2>{two("Yaga Dakshina", "యాగ దక్షిణ")}</h2>
 <p>{two("No registration. Write your name and place, choose India or abroad, and pay.", "నమోదు అవసరం లేదు. మీ పేరు, ఊరు రాసి, భారతదేశం లేదా విదేశం ఎంచుకుని, చెల్లించండి.")}</p>
