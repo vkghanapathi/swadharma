@@ -274,8 +274,6 @@ def presence():
 <dd>{two("Sri Dwibhashyam Hanumat Prasanna Ghanapathi Somayaji", "శ్రీ ద్విభాష్యం హనుమత్ ప్రసన్న ఘనపాఠి సోమయాజి")}</dd>
 <dt>{two("Conducted for the Kshetram by", "యాగ నిర్వహణ (క్షేత్రం తరఫున)")}</dt>
 <dd>{two("Dr. Vamshi Krishna Ghanapathi, D.Litt.", "డా. వంశీకృష్ణ ఘనపాఠి, డి.లిట్.")}</dd>
-<dt>{two("With the support of", "సహకారం")}</dt>
-<dd>{two("Endowments Department, Government of Andhra Pradesh, and Tirumala Tirupati Devasthanams", "ఆంధ్రప్రదేశ్ ప్రభుత్వ దేవాదాయ ధర్మాదాయ శాఖ, తిరుమల తిరుపతి దేవస్థానములు")}</dd>
 <dt>{two("Organised by", "నిర్వాహకులు")}</dt>
 <dd>{two(*ORGANISER)}</dd>
 </dl>"""
@@ -346,7 +344,7 @@ def q(text, src):
 
 INV_EN = f"""
 <p>On the occasion of the Silver Jubilee of Śrīpādavallabha Anagha Datta Kṣetram, Pīṭhāpuram, and of its Sri Ganapathy Sachchidananda Veda Pāṭhaśālā, and of the Pratiṣṭhā of the Śiva Temple and the Kumbhābhiṣekam, an Atyagniṣṭoma Soma Yāga will be performed from Saturday 6 February to Thursday 11 February 2027.</p>
-<p>It is conducted for the Kṣetram by Dr. Vamshi Krishna Ghanapathi, D.Litt., a founding member of both the Kṣetram and the Pāṭhaśālā. The yajamāna is Sri Dwibhashyam Hanumat Prasanna Ghanapathi Somayaji, an alumnus of the Pāṭhaśālā. The yāga has the support of the Endowments Department, Government of Andhra Pradesh, and Tirumala Tirupati Devasthanams.</p>
+<p>It is conducted for the Kṣetram by Dr. Vamshi Krishna Ghanapathi, D.Litt., a founding member of both the Kṣetram and the Pāṭhaśālā. The yajamāna is Sri Dwibhashyam Hanumat Prasanna Ghanapathi Somayaji, an alumnus of the Pāṭhaśālā.</p>
 <h3>The Kṣetram and its founder</h3>
 <p>Śrīpādavallabha Anagha Datta Kṣetram was founded by His Holiness Sri Ganapathy Sachchidananda Swamiji of Avadhoota Datta Peetham, Mysuru. For decades Swamiji has worked to keep the Vedic tradition alive. He has set up Veda pāṭhaśālās, supported Śrauta yajñas and spread Datta worship and devotional music (Nāda) in India and abroad.</p>
 <p>Pujya Sri Datta Vijayananda Teertha Swamiji, Swamiji’s successor, carries this work forward and guides the institutions of the Peetham. He completes his fiftieth year on 15 January 2027, so the yāga also falls in this year of celebration.</p>
@@ -376,7 +374,7 @@ INV_EN = f"""
 """
 
 INV_TE = f"""
-<p>క్షేత్రానికి, వేద పాఠశాలకు వ్యవస్థాపక సభ్యులైన డా. వంశీకృష్ణ ఘనపాఠి, డి.లిట్. క్షేత్రం తరఫున ఈ యాగాన్ని నిర్వహిస్తున్నారు. ఈ వేద పాఠశాల పూర్వ విద్యార్థి శ్రీ ద్విభాష్యం హనుమత్ ప్రసన్న ఘనపాఠి సోమయాజి గారు యజమానులుగా యాగం చేస్తున్నారు. ఆంధ్రప్రదేశ్ ప్రభుత్వ దేవాదాయ ధర్మాదాయ శాఖ, తిరుమల తిరుపతి దేవస్థానముల సహకారంతో ఈ యాగం నిర్వహించబడుతోంది.</p>
+<p>క్షేత్రానికి, వేద పాఠశాలకు వ్యవస్థాపక సభ్యులైన డా. వంశీకృష్ణ ఘనపాఠి, డి.లిట్. క్షేత్రం తరఫున ఈ యాగాన్ని నిర్వహిస్తున్నారు. ఈ వేద పాఠశాల పూర్వ విద్యార్థి శ్రీ ద్విభాష్యం హనుమత్ ప్రసన్న ఘనపాఠి సోమయాజి గారు యజమానులుగా యాగం చేస్తున్నారు.</p>
 <h3>శ్రీపాదవల్లభ అనఘదత్త క్షేత్రం</h3>
 <p>పిఠాపురంలోని శ్రీపాదవల్లభ అనఘదత్త క్షేత్రాన్ని మైసూరు అవధూత దత్త పీఠాధిపతులు పరమపూజ్య శ్రీ గణపతి సచ్చిదానంద స్వామివారు స్థాపించారు. దశాబ్దాలుగా స్వామివారు వేద పాఠశాలలను నెలకొల్పుతూ, శ్రౌత యజ్ఞాలకు అండగా నిలుస్తూ, దత్తోపాసనను, నాద సంగీతాన్ని దేశవిదేశాల్లో వ్యాప్తి చేస్తూ వైదిక సంప్రదాయాన్ని సజీవంగా నిలుపుతున్నారు.</p>
 <p>స్వామివారి ఉత్తరాధికారులైన పూజ్య శ్రీ దత్త విజయానంద తీర్థ స్వామివారు ఈ సేవను కొనసాగిస్తూ పీఠ సంస్థలకు మార్గదర్శనం చేస్తున్నారు. 2027 జనవరి 15న వారు యాభయ్యవ సంవత్సరాన్ని పూర్తి చేసుకుంటున్నారు. ఈ వేడుకల సంవత్సరంలోనే ఈ యాగం జరగడం విశేషం.</p>
